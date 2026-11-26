@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101f35;
+  --color-midnight: #172d4a;
+  --color-ivory: #f7f5ef;
+  --color-teal: #18a999;
+  --color-teal-deep: #0c7a6e;
+  --color-gold: #d9b66f;
+  --color-ink: #18263a;
+  --color-mute: #8792a1;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: #101f35;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #f7f5ef;
+    color: #18263a;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #18a999;
+    color: #101f35;
+  }
+  :focus-visible {
+    outline: 2px solid #18a999;
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #101f35;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
